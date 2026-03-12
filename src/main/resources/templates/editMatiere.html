@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Modifier Matière</title>
+    <meta charset="UTF-8">
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2>Modifier Matière</h2>
+
+    <form th:action="@{/matieres/update/{code}(code=${matiere.code})}" method="post">
+
+        <div class="mb-3">
+            <label>Nom matière</label>
+            <input type="text" name="nom" class="form-control" th:value="${matiere.nom}">
+        </div>
+
+        <div class="mb-3">
+            <label>Coefficient</label>
+            <input type="number" name="coef" class="form-control" th:value="${matiere.coef}">
+        </div>
+
+        <button class="btn btn-warning">Modifier</button>
+        <a href="/matieres" class="btn btn-secondary">Retour</a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

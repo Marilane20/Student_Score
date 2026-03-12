@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Statistiques</title>
+    <meta charset="UTF-8">
+
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+
+    <style>
+        body{
+        background:#f5f6f8;
+        }
+
+        .card-header{
+        background:#2F3E63;
+        color:white;
+        }
+
+        .table thead{
+        background:#2F3E63;
+        color:white;
+        }
+
+        .stat-card{
+        text-align:center;
+        padding:15px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Statistiques de la classe</h2>
+
+    <div class="row">
+
+        <!-- PREMIER -->
+        <div class="col-md-4">
+            <div class="card">
+
+                <div class="card-header">
+                    Premier de la classe
+                </div>
+
+                <div class="card-body stat-card">
+
+                    <h4 th:text="${premier.nom + ' ' + premier.prenom}"></h4>
+
+                    <p>
+                        <strong>Matricule :</strong>
+                        <span th:text="${premier.matricule}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Moyenne :</strong>
+                        <span th:text="${#numbers.formatDecimal(moyennePremier,1,2)}"></span>
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- DERNIER -->
+        <div class="col-md-4">
+            <div class="card">
+
+                <div class="card-header">
+                    Dernier de la classe
+                </div>
+
+                <div class="card-body stat-card">
+
+                    <h4 th:text="${dernier.nom + ' ' + dernier.prenom}"></h4>
+
+                    <p>
+                        <strong>Matricule :</strong>
+                        <span th:text="${dernier.matricule}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Moyenne :</strong>
+                        <span th:text="${#numbers.formatDecimal(moyenneDernier,1,2)}"></span>
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- MOYENNE CLASSE -->
+        <div class="col-md-4">
+            <div class="card">
+
+                <div class="card-header">
+                    Moyenne de la classe
+                </div>
+
+                <div class="card-body stat-card">
+
+                    <h3 th:text="${#numbers.formatDecimal(moyenneClasse,1,2)}"></h3>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <br><br>
+
+    <!-- ETUDIANTS AU DESSUS DE LA MOYENNE -->
+
+    <div class="card">
+
+        <div class="card-header">
+            Etudiants ayant une moyenne ≥ moyenne de la classe
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th>Nom et prénom</th>
+                    <th>Matricule</th>
+                    <th>Moyenne</th> </tr>
+                </thead>
+                <tbody>
+                <tr th:each="entry : ${auDessusMap}">
+                    <td th:text="${entry.key.nom + ' ' + entry.key.prenom}"></td>
+                    <td th:text="${entry.key.matricule}"></td>
+                    <td th:text="${#numbers.formatDecimal(entry.value, 1, 2)}"></td>
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <a href="/" class="btn btn-secondary">
+        Retour au menu
+    </a>
+
+</div>
+
+</body>
+</html>

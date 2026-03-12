@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Modifier Note</title>
+    <meta charset="UTF-8">
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <h3>Modifier la note</h3>
+
+    <form th:action="@{/notes/update/{id}(id=${note.id})}" method="post">
+
+        <label>Nouvelle valeur</label>
+
+        <input type="number"
+               name="valeur"
+               th:value="${note.valeur}"
+               class="form-control"
+               min="0"
+               max="20"
+               step="0.01"
+               required>
+
+        <br>
+
+        <button class="btn btn-primary">Modifier</button>
+
+        <a href="/notes" class="btn btn-secondary">Annuler</a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Etudiants</title>
+    <meta charset="UTF-8">
+
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+
+    <style>
+        body{
+            background:#f5f6f8;
+        }
+
+        .card-header{
+            background:#2F3E63;
+            color:white;
+        }
+
+        .btn-main{
+            background:#E6B800;
+            border:none;
+        }
+
+        .table thead{
+            background:#2F3E63;
+            color:white;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Gestion des Etudiants</h2>
+
+    <!-- AJOUT ETUDIANT -->
+
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+            Ajouter un étudiant
+        </div>
+
+        <div class="card-body">
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <strong th:text="${error}"></strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <form th:action="@{/etudiants/save}" method="post">
+
+                <div class="row">
+
+                    <div class="col-md-4">
+                        <label>Matricule</label>
+                        <input type="text" name="matricule" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label>Nom</label>
+                        <input type="text" name="nom" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label>Prénom</label>
+                        <input type="text" name="prenom" class="form-control" required>
+                    </div>
+
+                </div>
+
+                <br>
+
+                <button class="btn btn-main">Ajouter</button>
+
+                <a href="/" class="btn btn-secondary">
+                    Retour menu
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- LISTE ETUDIANTS -->
+
+    <div class="card">
+
+        <div class="card-header">
+            Liste des étudiants
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-striped">
+
+                <thead>
+                <tr>
+                    <th>Matricule</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Modifier</th>
+                    <th>Supprimer</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="e : ${etudiants}">
+
+                    <td th:text="${e.matricule}"></td>
+
+                    <td th:text="${e.nom}"></td>
+
+                    <td th:text="${e.prenom}"></td>
+
+                    <!-- MODIFIER -->
+
+                    <td>
+                        <a th:href="@{/etudiants/edit/{matricule}(matricule=${e.matricule})}"
+                           class="btn btn-warning btn-sm">
+                            Modifier
+                        </a>
+                    </td>
+
+                    <!-- SUPPRIMER -->
+
+                    <td>
+                        <a th:href="@{/etudiants/delete/{matricule}(matricule=${e.matricule})}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Supprimer cet étudiant ?')">
+                            Supprimer
+                        </a>
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

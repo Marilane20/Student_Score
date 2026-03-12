@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Matieres</title>
+    <meta charset="UTF-8">
+
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+
+    <style>
+        body{background:#f5f6f8;}
+        .card-header{background:#2F3E63;color:white;}
+        .btn-main{background:#E6B800;border:none;}
+        .table thead{background:#2F3E63;color:white;}
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Gestion des Matieres</h2>
+
+    <div class="card mb-4">
+
+        <div class="card-header">Ajouter une matière</div>
+
+        <div class="card-body">
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <strong> Erreur :</strong> <span th:text="${error}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <form th:action="@{/matieres/save}" method="post">
+
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <label>Code</label>
+                        <input type="text" name="code" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Nom</label>
+                        <input type="text" name="nom" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label>Coefficient</label>
+                        <input type="number" name="coef" class="form-control" required>
+                    </div>
+
+                </div>
+
+                <br>
+
+                <button class="btn btn-main">Ajouter</button>
+                <a href="/" class="btn btn-secondary">Retour menu</a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-header">Liste des matières</div>
+
+        <div class="card-body">
+
+            <table class="table table-striped">
+
+                <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Nom</th>
+                    <th>Coefficient</th>
+                    <th>Modifier</th>
+                    <th>Supprimer</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="m : ${matieres}">
+
+                    <td th:text="${m.code}"></td>
+
+                    <td th:text="${m.nom}"></td>
+
+                    <td th:text="${m.coef}"></td>
+
+                    <td>
+                        <a th:href="@{/matieres/edit/{code}(code=${m.code})}"
+                           class="btn btn-warning btn-sm">
+                            Modifier
+                        </a>
+                    </td>
+
+                    <td>
+                        <a th:href="@{/matieres/delete/{code}(code=${m.code})}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Supprimer cette matière ?')">
+                            Supprimer
+                        </a>
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

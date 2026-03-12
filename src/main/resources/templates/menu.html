@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>StudentScore</title>
+    <meta charset="UTF-8">
+
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+
+    <style>
+
+        body{
+            background:#f5f6f8;
+        }
+
+        .navbar{
+            background:#2F3E63;
+        }
+
+        .navbar-brand{
+            color:white;
+            font-weight:600;
+        }
+
+        .card-header{
+            background:#2F3E63;
+            color:white;
+        }
+
+        .btn-main{
+            background:#E6B800;
+            border:none;
+        }
+
+        .btn-main:hover{
+            background:#d4a700;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <span class="navbar-brand">StudentScore</span>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-5">Menu Principal</h2>
+
+    <div class="row g-4">
+
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+                    Etudiants
+                </div>
+
+                <div class="card-body text-center">
+
+                    <p>Gestion des étudiants</p>
+
+                    <a href="/etudiants" class="btn btn-main">
+                        Gerer
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+                    Matieres
+                </div>
+
+                <div class="card-body text-center">
+
+                    <p>Gestion des matières</p>
+
+                    <a href="/matieres" class="btn btn-main">
+                        Gerer
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+                    Notes
+                </div>
+
+                <div class="card-body text-center">
+
+                    <p>Gestion des notes</p>
+
+                    <a href="/notes" class="btn btn-main">
+                        Enregistrer
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+                    Classement
+                </div>
+
+                <div class="card-body text-center">
+
+                    <p>Classement des étudiants</p>
+
+                    <a href="/resultats/classement" class="btn btn-main">
+                        Consulter
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+                    Admis
+                </div>
+
+                <div class="card-body text-center">
+
+                    <p>Liste des étudiants admis</p>
+
+                    <a href="/resultats/admis" class="btn btn-main">
+                        Consulter
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+                    Statistiques
+                </div>
+
+                <div class="card-body text-center">
+
+                    <p>Premier, dernier et moyenne</p>
+
+                    <a href="/resultats/statistiques" class="btn btn-main">
+                        Consulter
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+
+</div>
+
+</body>
+</html>

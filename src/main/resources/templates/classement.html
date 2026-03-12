@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Classement</title>
+    <meta charset="UTF-8">
+
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+
+    <style>
+        body{background:#f5f6f8;}
+        .card-header{background:#2F3E63;color:white;}
+        .table thead{background:#2F3E63;color:white;}
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Classement des étudiants</h2>
+
+    <div class="card">
+
+        <div class="card-header">
+            Classement
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-striped">
+
+                <thead>
+
+                <tr>
+                    <th>Rang</th>
+                    <th>Etudiant</th>
+                    <th>Moyenne</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="c, stat : ${classement}">
+                    <td th:text="${stat.index + 1}"></td>
+                    <td th:text="${c.key.nom}"></td>
+                    <td th:text="${#numbers.formatDecimal(c.value,1,2)}"></td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+            <a href="/" class="btn btn-secondary">
+                Retour menu
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

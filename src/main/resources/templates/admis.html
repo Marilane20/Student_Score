@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Etudiants admis</title>
+    <meta charset="UTF-8">
+
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+
+    <style>
+        body{
+        background:#f5f6f8;
+        }
+
+        .card-header{
+        background:#2F3E63;
+        color:white;
+        }
+
+        .table thead{
+        background:#2F3E63;
+        color:white;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Liste des étudiants admis</h2>
+
+    <div class="card">
+
+        <div class="card-header">
+            Etudiants admis
+        </div>
+
+        <div class="card-body">
+
+            <!-- TOTAL ADMIS -->
+
+            <div class="alert alert-success">
+
+                <strong>Nombre total d'étudiants admis :</strong>
+                <span th:text="${admisMap.size()}"></span>
+
+            </div>
+
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th>Nom et prénom</th>
+                    <th>Matricule</th>
+                    <th>Moyenne</th> </tr>
+                </thead>
+                <tbody>
+                <tr th:each="entry : ${admisMap}">
+                    <td th:text="${entry.key.nom + ' ' + entry.key.prenom}"></td>
+                    <td th:text="${entry.key.matricule}"></td>
+                    <td th:text="${#numbers.formatDecimal(entry.value, 1, 2)}"></td>
+                </tr>
+                </tbody>
+            </table>
+
+            <a href="/" class="btn btn-secondary">
+                Retour menu
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

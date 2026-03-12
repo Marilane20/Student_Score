@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Notes</title>
+    <meta charset="UTF-8">
+
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+
+    <style>
+        body{
+            background:#f5f6f8;
+        }
+
+        .card-header{
+            background:#2F3E63;
+            color:white;
+        }
+
+        .btn-main{
+            background:#E6B800;
+            border:none;
+        }
+
+        .table thead{
+            background:#2F3E63;
+            color:white;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Gestion des Notes</h2>
+
+    <!-- FORMULAIRE -->
+    <div class="card mb-4">
+
+        <div class="card-header">
+            Ajouter une note
+        </div>
+
+        <div class="card-body">
+
+
+                <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+
+            <form th:action="@{/notes/save}" method="post">
+
+                <div class="row">
+
+                    <div class="col-md-4">
+                        <label>Étudiant</label>
+                        <select name="matricule" class="form-control" required>
+                            <option value="">Choisir un étudiant</option>
+                            <option th:each="e : ${etudiants}"
+                                    th:value="${e.matricule}"
+                                    th:text="${e.nom}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label>Matière</label>
+                        <select name="code" class="form-control" required>
+                            <option value="">Choisir une matière</option>
+                            <option th:each="m : ${matieres}"
+                                    th:value="${m.code}"
+                                    th:text="${m.nom}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label>Note</label>
+                        <input type="number"
+                               name="valeur"
+                               class="form-control"
+                               step="0.01"
+                               min="0"
+                               max="20"
+                               required>
+                    </div>
+
+                </div>
+
+                <br>
+
+                <button class="btn btn-main">Ajouter</button>
+                <a href="/" class="btn btn-secondary">Retour menu</a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="card">
+
+        <div class="card-header">
+            Liste des notes
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-striped">
+
+                <thead>
+                <tr>
+                    <th>Étudiant</th>
+                    <th>Matière</th>
+                    <th>Note</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="n : ${notes}">
+                    <td th:text="${n.etudiant != null ? n.etudiant.nom : 'Aucun'}"></td>
+                    <td th:text="${n.matiere != null ? n.matiere.code : 'Aucune'}"></td>
+                    <td th:text="${n.valeur}"></td>
+
+                    <td>
+                        <a th:href="@{/notes/edit/{id}(id=${n.id})}"
+                           class="btn btn-warning btn-sm">
+                            Modifier
+                        </a>
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

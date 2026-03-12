@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Modifier Etudiant</title>
+    <meta charset="UTF-8">
+
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+
+    <style>
+
+        body{
+        background:#f5f6f8;
+        }
+
+        .card-header{
+        background:#2F3E63;
+        color:white;
+        }
+
+        .btn-main{
+        background:#E6B800;
+        border:none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Modifier Étudiant</h2>
+
+    <div class="card">
+
+        <div class="card-header">
+            Modifier les informations de l'étudiant
+        </div>
+
+        <div class="card-body">
+
+            <form th:action="@{/etudiants/update/{matricule}(matricule=${etudiant.matricule})}" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Matricule</label>
+                    <input type="text" class="form-control" th:value="${etudiant.matricule}" readonly>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nom</label>
+                    <input type="text" name="nom" class="form-control" th:value="${etudiant.nom}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Prénom</label>
+                    <input type="text" name="prenom" class="form-control" th:value="${etudiant.prenom}" required>
+                </div>
+
+                <button type="submit" class="btn btn-main">Modifier</button>
+
+                <a href="/etudiants" class="btn btn-secondary">Retour</a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
