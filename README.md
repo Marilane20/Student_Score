@@ -69,10 +69,3 @@ le script de test pour la base de donnes c'est le fichier import.sql dans le dos
       7-Auteur
 Nom : KAMGA KAKEU MARILANE BRENDA
 
-Matricule : 22V2385
-
-Filière : Master SIGL - Université de Yaoundé I
-
-EU :INF463
-
-Enseignant : Dr.Monthe
